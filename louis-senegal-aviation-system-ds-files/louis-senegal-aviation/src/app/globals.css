@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Louis Senegal Aviation Brand Colors */
+    --primary: 220 91% 48%;        /* Blue */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 39 100% 50%;       /* Gold/Orange */
+    --secondary-foreground: 0 0% 0%;
+    
+    --accent: 142 76% 36%;          /* Green */
+    --accent-foreground: 0 0% 100%;
+    
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    --muted: 210 40% 98%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 220 91% 48%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    /* Heat Map Colors */
+    --heat-0: 210 40% 98%;          /* Very Low - Light Gray */
+    --heat-25: 197 71% 52%;         /* Low - Light Blue */
+    --heat-50: 39 100% 50%;         /* Medium - Orange */
+    --heat-75: 25 95% 53%;          /* High - Red-Orange */
+    --heat-100: 0 84% 60%;          /* Very High - Red */
+    
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --warning: 39 100% 50%;
+    --error: 0 84% 60%;
+    --info: 220 91% 48%;
+    
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Heat Map Calendar Styles */
+  .heat-map-calendar {
+    @apply grid grid-cols-7 gap-1;
+  }
+  
+  .heat-map-day {
+    @apply aspect-square rounded-sm cursor-pointer border border-border transition-all duration-200;
+    @apply hover:scale-105 hover:shadow-md;
+  }
+  
+  .heat-map-day[data-heat="0"] {
+    @apply bg-slate-50;
+  }
+  
+  .heat-map-day[data-heat="1"] {
+    @apply bg-blue-100;
+  }
+  
+  .heat-map-day[data-heat="2"] {
+    @apply bg-blue-200;
+  }
+  
+  .heat-map-day[data-heat="3"] {
+    @apply bg-orange-200;
+  }
+  
+  .heat-map-day[data-heat="4"] {
+    @apply bg-orange-400;
+  }
+  
+  .heat-map-day[data-heat="5"] {
+    @apply bg-red-400;
+  }
+  
+  .heat-map-day[data-heat="6"] {
+    @apply bg-red-600;
+  }
+  
+  /* Traffic Status Indicators */
+  .traffic-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .traffic-indicator.low {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .traffic-indicator.medium {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .traffic-indicator.high {
+    @apply bg-orange-100 text-orange-800;
+  }
+  
+  .traffic-indicator.very-high {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  /* Pricing Status Indicators */
+  .price-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .price-indicator.base {
+    @apply bg-gray-100 text-gray-800;
+  }
+  
+  .price-indicator.premium {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .price-indicator.discount {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  /* Custom Scrollbar */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground));
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--foreground));
+  }
+  
+  /* Loading Animations */
+  .pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .bounce-slow {
+    animation: bounce 2s infinite;
+  }
+  
+  /* Dashboard Cards */
+  .dashboard-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .dashboard-card-header {
+    @apply flex items-center justify-between mb-4;
+  }
+  
+  .dashboard-card-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+  
+  .dashboard-card-value {
+    @apply text-3xl font-bold text-primary;
+  }
+  
+  .dashboard-card-change {
+    @apply text-sm font-medium;
+  }
+  
+  .dashboard-card-change.positive {
+    @apply text-green-600;
+  }
+  
+  .dashboard-card-change.negative {
+    @apply text-red-600;
+  }
+  
+  /* Form Styles */
+  .form-group {
+    @apply space-y-2;
+  }
+  
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+  
+  .form-input {
+    @apply w-full px-3 py-2 border border-input rounded-md bg-background text-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .form-error {
+    @apply text-sm text-destructive;
+  }
+  
+  /* Button Variants */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90;
+  }
+  
+  .btn-outline {
+    @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground;
+  }
+  
+  .btn-ghost {
+    @apply hover:bg-accent hover:text-accent-foreground;
+  }
+  
+  .btn-sm {
+    @apply h-9 px-3;
+  }
+  
+  .btn-md {
+    @apply h-10 px-4 py-2;
+  }
+  
+  .btn-lg {
+    @apply h-11 px-8;
+  }
+  
+  /* Table Styles */
+  .data-table {
+    @apply w-full border-collapse;
+  }
+  
+  .data-table th {
+    @apply bg-muted/50 px-4 py-3 text-left text-sm font-medium text-muted-foreground border-b;
+  }
+  
+  .data-table td {
+    @apply px-4 py-3 text-sm text-foreground border-b border-border;
+  }
+  
+  .data-table tr:hover {
+    @apply bg-muted/25;
+  }
+  
+  /* Utility Classes */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-full-width {
+    width: 100% !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  .dashboard-card {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+}

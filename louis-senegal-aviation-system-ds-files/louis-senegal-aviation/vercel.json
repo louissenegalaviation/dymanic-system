@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "functions": {
+    "src/app/api/**/*.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/flights/sync.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/analytics/export.ts": {
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/flight-sync",
+      "schedule": "*/2 * * * *"
+    },
+    {
+      "path": "/api/cron/metrics-aggregation", 
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/hourly-metrics",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/daily-metrics",
+      "schedule": "0 0 * * *"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ws",
+      "destination": "/api/websocket"
+    }
+  ]
+}
